@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby Gould | Desktop</title>
+    <style>
+        :root {
+            --xp-blue: #245edb;
+            --xp-taskbar: linear-gradient(to bottom, #245edb 0%, #3f8cf3 9%, #245edb 18%, #245edb 92%, #333 100%);
+            --xp-window-bg: #ece9d8;
+            --win-border: #0054e3;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Tahoma", "Segoe UI", sans-serif;
+            background: url('d7hftxdivxxvm.cloudfront.webp') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            overflow-x: hidden;
+            color: #000;
+        }
+
+        /* --- DESKTOP ICONS --- */
+        .desktop {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 100px);
+            grid-template-rows: repeat(auto-fill, 100px);
+            grid-auto-flow: column;
+            gap: 20px;
+            padding: 20px;
+            height: calc(100vh - 40px);
+            align-content: flex-start;
+        }
+
+        .icon-shortcut {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            font-size: 0.85rem;
+            text-align: center;
+            transition: background 0.2s;
+            padding: 10px 5px;
+            border: 1px solid transparent;
+        }
+
+        .icon-shortcut:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .folder-icon {
+            font-size: 40px;
+            margin-bottom: 5px;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+        }
+
+        /* --- WINDOW STYLING --- */
+        .window {
+            background: var(--xp-window-bg);
+            border: 3px solid var(--win-border);
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            margin: 40px auto;
+            max-width: 900px;
+            width: 95%;
+            display: none; /* Hidden until anchored */
+        }
+
+        /* Target trick to show windows when linked */
+        .window:target {
+            display: block;
+            animation: windowOpen 0.2s ease-out;
+        }
+
+        @keyframes windowOpen {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .window-header {
+            background: linear-gradient(to right, #0058ee 0%, #3590ff 100%);
+            padding: 6px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 3px;
+        }
+
+        .win-btn {
+            width: 21px;
+            height: 21px;
+            background: #ebeadb;
+            border: 1px solid #7b7b7b;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            color: black;
+            text-decoration: none;
+        }
+
+        .win-btn.close { background: #e04343; color: white; border-color: #fff; }
+
+        .window-body {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+            background: white;
+            margin: 2px;
+        }
+
+        /* --- CONTENT STYLING --- */
+        h1, h2, h3 { color: #003399; margin-top: 0; }
+        .project-card {
+            border-bottom: 1px solid #ccc;
+            padding: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 20px;
+        }
+        .impact-badge { background: #ffcc00; padding: 2px 8px; font-size: 0.7rem; font-weight: bold; }
+        
+        /* --- TASKBAR --- */
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: var(--xp-taskbar);
+            display: flex;
+            align-items: center;
+            z-index: 9999;
+            border-top: 1px solid #1a3c8a;
+        }
+
+        .start-button {
+            background: linear-gradient(to bottom, #388e3c 0%, #4caf50 100%);
+            color: white;
+            padding: 0 15px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-style: italic;
+            border-right: 2px solid #1a3c8a;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+            text-decoration: none;
+        }
+
+        .task-clock {
+            margin-left: auto;
+            background: #12b4ff;
+            height: 100%;
+            padding: 0 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            font-size: 0.8rem;
+            border-left: 1px solid #1a3c8a;
+        }
+
+        @media (max-width: 600px) {
+            .project-card { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="desktop">
+        <a href="#about" class="icon-shortcut">
+            <span class="folder-icon">👤</span>
+            <span>About Ruby</span>
+        </a>
+        <a href="#projects" class="icon-shortcut">
+            <span class="folder-icon">📁</span>
+            <span>Portfolio</span>
+        </a>
+        <a href="#experience" class="icon-shortcut">
+            <span class="folder-icon">📄</span>
+            <span>Experience.doc</span>
+        </a>
+        <a href="#contact" class="icon-shortcut">
+            <span class="folder-icon">✉️</span>
+            <span>Contact</span>
+        </a>
+    </div>
+
+    <div id="about" class="window">
+        <div class="window-header">
+            <span>About Me</span>
+            <div class="window-controls">
+                <a href="#" class="win-btn">_</a>
+                <a href="#" class="win-btn close">X</a>
+            </div>
+        </div>
+        <div class="window-body">
+            <h1>Hi, I'm Ruby.</h1>
+            <p><strong>Senior Product Designer, prev. Google and Meta</strong></p>
+            <p>Specializing in design strategy and advanced prototyping and motion design. Currently shaping location experiences for Google Search and AI Mode.</p>
+            <p>In my next venture, I’m looking for something large-scale where I can continue to lead 0-1 design efforts and mentorship.</p>
+        </div>
+    </div>
+
+    <div id="projects" class="window">
+        <div class="window-header">
+            <span>C:\Documents\Portfolio</span>
+            <div class="window-controls">
+                <a href="#" class="win-btn">_</a>
+                <a href="#" class="win-btn close">X</a>
+            </div>
+        </div>
+        <div class="window-body">
+            <h2>Featured Projects</h2>
+
+            <article class="project-card">
+                <div>
+                    <span class="impact-badge">$2B REVENUE IMPACT</span>
+                    <h3>Video and Reels on Facebook for iPad</h3>
+                    <p>I led a redesign of the Reels immersive viewer, leading to a $2 billion annual revenue increase.</p>
+                    <a href="https://www.figma.com/..." target="_blank">View Case Study</a>
+                </div>
+                <img src="./images/iPadReel.png" alt="Reels" style="width:100%; border:1px solid #ccc;">
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="impact-badge">Q1 2026 LAUNCH</span>
+                    <h3>Location in AI Mode</h3>
+                    <p>Designing durable location controls for Google’s Gemini-powered conversational search.</p>
+                    <a href="https://www.figma.com/..." target="_blank">View Case Study</a>
+                </div>
+                <img src="./images/AIMode.png" alt="AI Mode" style="width:100%; border:1px solid #ccc;">
+            </article>
+        </div>
+    </div>
+
+    <div id="experience" class="window">
+        <div class="window-header">
+            <span>Experience.rtf</span>
+            <div class="window-controls">
+                <a href="#" class="win-btn">_</a>
+                <a href="#" class="win-btn close">X</a>
+            </div>
+        </div>
+        <div class="window-body">
+            <div style="margin-bottom: 20px;">
+                <h3>Senior Product Designer @ Google</h3>
+                <small>May 2025 — Nov 2025</small>
+                <p>Leading feature releases on Search and AI Mode. Focusing on durable location fixes.</p>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <h3>Product Designer @ Facebook</h3>
+                <small>Aug 2021 — Nov 2024</small>
+                <p>Led video redesign for iPad. Pioneered advanced prototyping for the Feed team.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="window">
+        <div class="window-header">
+            <span>Send Message</span>
+            <div class="window-controls">
+                <a href="#" class="win-btn">_</a>
+                <a href="#" class="win-btn close">X</a>
+            </div>
+        </div>
+        <div class="window-body" style="text-align: center;">
+            <h2>Let's Connect</h2>
+            <p>Reach me by email or LinkedIn below.</p>
+            <p>
+                <a href="mailto:gould.ruby@gmail.com">gould.ruby@gmail.com</a> | 
+                <a href="https://linkedin.com/in/rubygould/" target="_blank">LinkedIn</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="taskbar">
+        <a href="#" class="start-button">start</a>
+        <div style="color: white; padding-left: 15px; font-size: 0.8rem;">Ruby Gould - Portfolio</div>
+        <div class="task-clock" id="clock">19:45</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const time = now.getHours() + ":" + now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('clock').textContent = time;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
